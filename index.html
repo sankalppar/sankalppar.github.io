@@ -4,74 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sankalp Parashar</title>
-<meta name="description" content="Sankalp Parashar, research assistant at IIT Bombay working on speech recognition.">
+<meta name="description" content="Sankalp Parashar, research assistant at IIT Bombay working on speech recognition and voice agents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --paper: #FCFCFA; --ink: #1E272B; --muted: #5B676C; --accent: #1C6B64; }
+  :root { --paper: #FCFCFA; --ink: #1E272B; --muted: #5B676C; --accent: #1C6B64; --rule: #E2E6E4; --ph: #E3F0EE; }
   @media (prefers-color-scheme: dark) {
-    :root { --paper: #12181A; --ink: #E6EAEA; --muted: #9AA6A9; --accent: #63BCB2; }
+    :root { --paper: #12181A; --ink: #E6EAEA; --muted: #9AA6A9; --accent: #63BCB2; --rule: #263033; --ph: #1C2A2B; }
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; min-width: 0; }
   html, body { background: var(--paper); }
   body {
     margin: 0; color: var(--ink);
     font-family: "Newsreader", Georgia, "Times New Roman", serif;
-    font-size: 19px; line-height: 1.62;
+    font-size: 18px; line-height: 1.65;
   }
-  main { max-width: 38rem; margin: 0 auto; padding: 4rem 1.5rem; }
   a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   a:hover { text-decoration-thickness: 2px; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
-  header { text-align: center; margin-bottom: 2.2rem; }
-  .photo {
-    width: 150px; height: 150px; border-radius: 50%; object-fit: cover;
-    display: grid; place-items: center; margin: 0 auto 1.2rem;
-    background: #E3F0EE; color: var(--accent); font-size: 2.6rem;
+  /* Top bar */
+  .bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px;
+    max-width: 1040px; margin: 0 auto; padding: 18px max(4vw, 16px);
+    font-family: Inter, system-ui, sans-serif; font-size: 14px;
   }
-  h1 { font-size: 2.2rem; font-weight: 500; margin: 0 0 0.4rem; }
-  .email { color: var(--muted); font-size: 1rem; margin: 0 0 0.3rem; overflow-wrap: anywhere; }
-  .links { color: var(--muted); font-size: 1rem; }
-  .links a { margin: 0 0.15rem; }
+  .bar .brand { font-weight: 500; color: var(--ink); text-decoration: none; font-size: 15px; }
+  .bar nav { color: var(--muted); }
+  .bar nav a { color: var(--muted); text-decoration: none; margin-left: 18px; }
+  .bar nav a:first-child { margin-left: 0; }
+  .bar nav a:hover { color: var(--accent); }
 
-  h2 { font-size: 1.4rem; font-weight: 500; margin: 2.6rem 0 0.8rem; }
-  p { margin: 0 0 1rem; }
-  ul { padding-left: 1.2rem; margin: 0; }
-  li { margin-bottom: 1rem; }
-  .authors { display: block; }
-  .venue { display: block; font-style: italic; color: var(--muted); }
+  main { max-width: 1040px; margin: 0 auto; padding: 16px max(4vw, 16px) 72px; }
+
+  /* Intro: photo left, text right */
+  .intro { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 44px; align-items: start; margin-top: 28px; }
+  .photo, .ph {
+    width: 230px; height: 230px; border-radius: 6px; object-fit: cover; display: grid; place-items: center;
+    background: var(--ph); color: var(--accent); font-size: 2.4rem;
+  }
+  h1 { font-size: 2.3rem; font-weight: 500; line-height: 1.2; margin: 0 0 0.3rem; }
+  .role { font-family: Inter, system-ui, sans-serif; font-size: 15px; color: var(--muted); margin: 0 0 1.1rem; }
+  .intro p { margin: 0 0 0.9rem; }
+
+  /* Sections */
+  h2 {
+    font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    margin: 3.2rem 0 1.2rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule);
+  }
+  .entry { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 28px; margin-bottom: 1.8rem; }
+  .when { font-family: Inter, system-ui, sans-serif; font-size: 14px; color: var(--muted); padding-top: 4px; }
+  .entry h3 { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.15rem; line-height: 1.35; }
+  .meta { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.4rem; }
+  .entry p { margin: 0 0 0.4rem; }
+  .tags a { font-family: Inter, system-ui, sans-serif; font-size: 13px; margin-right: 14px; }
+  .authors b { font-weight: 600; }
+  .venue { font-style: italic; color: var(--muted); }
+
+  .contact { margin-top: 3.2rem; color: var(--muted); }
+
+  @media (max-width: 720px) {
+    .intro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .photo, .ph { width: 180px; height: 180px; }
+    .entry { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .when { padding-top: 0; }
+    .bar nav a { margin-left: 12px; }
+  }
 </style>
 </head>
 <body>
+
+<header class="bar">
+  <a class="brand" href="./">Sankalp Parashar</a>
+  <nav>
+    <a href="Sankalp_Parashar_CV.pdf">CV</a>
+    <a href="https://scholar.google.com/citations?hl=en&user=6106_ncAAAAJ">Scholar</a>
+    <a href="https://github.com/sankalppar">GitHub</a>
+    <a href="https://www.linkedin.com/in/sankalp-p-6a5a74aa/">LinkedIn</a>
+  </nav>
+</header>
+
 <main>
 
-  <header>
-    <!-- EDIT: add a square photo named photo.jpg to the repo. Initials show until then. -->
+  <section class="intro">
     <img class="photo" src="photo.jpg" alt="Sankalp Parashar"
-         onerror="this.outerHTML='<div class=&quot;photo&quot; aria-hidden=&quot;true&quot;>SP</div>'">
-    <h1>Sankalp Parashar</h1>
-    <p class="email"><a href="mailto:sankalp.parashar.c2024@iitbombay.org">sankalp.parashar.c2024@iitbombay.org</a></p>
-    <div class="links">
-      <a href="https://scholar.google.com/citations?hl=en&user=6106_ncAAAAJ">scholar</a> |
-      <a href="https://github.com/sankalppar">github</a> |
-      <a href="https://www.linkedin.com/in/sankalp-p-6a5a74aa/">linkedin</a> |
-      <a href="Sankalp_Parashar_CV.pdf">cv</a>
+         onerror="this.outerHTML='<div class=&quot;ph&quot; aria-hidden=&quot;true&quot;>SP</div>'">
+    <div>
+      <h1>Sankalp Parashar</h1>
+      <p class="role">Research Assistant, IIT Bombay</p>
+      <p>I am a research assistant at IIT Bombay, working with Prof. <a href="https://www.cse.iitb.ac.in/~sunita/">Sunita Sarawagi</a> and Prof. <a href="https://www.cse.iitb.ac.in/~pjyothi/">Preethi Jyothi</a> on making voice agents more reliable by detecting and clarifying speech recognition errors. I also work with Prof. Srikanth Raj Chetupalli on speech recognition for regionally accented Hindi conversations in rural primary healthcare.</p>
+      <p>I am broadly interested in speech and language processing, especially in building voice agents that are reliable, interactive and inclusive of speakers that current systems serve poorly.</p>
+      <p>Previously, I was a quantitative strategist at Quadeye, a high-frequency trading firm. I completed my B.Tech. (Honours) in Computer Science and Engineering at IIT Bombay in 2024, where I worked with Prof. Preethi Jyothi on code-switched speech.</p>
     </div>
-  </header>
+  </section>
 
-  <p>I am a research assistant at IIT Bombay, working with Prof. <a href="https://www.cse.iitb.ac.in/~sunita/">Sunita Sarawagi</a> and Prof. <a href="https://www.cse.iitb.ac.in/~pjyothi/">Preethi Jyothi</a> on making speech recognition more reliable. I also work with Prof. Srikanth Raj Chetupalli on speech recognition for regionally accented Hindi conversations in rural primary healthcare. I am broadly interested in speech and language processing, especially for accented speech and low-resource languages.</p>
-  <p>Previously, I was a quantitative strategist at Quadeye, a high-frequency trading firm. I completed my B.Tech. in Computer Science and Engineering at IIT Bombay, where I worked with Prof. Preethi Jyothi on speech recognition for code-switched speech.</p>
   <h2>Publications</h2>
-  <ul>
-    <li>
-      <strong>Ask, Don't Guess: Targeted Clarification for Speech Recognition Errors</strong>
-      <span class="authors"><strong>Sankalp Parashar</strong>, Preethi Jyothi, Sunita Sarawagi</span>
-      <span class="venue">Under review at NAACL 2027</span>
-      <a href="https://arxiv.org/abs/2610.24809">arXiv</a>
-    </li>
-  </ul>
+  <div class="entry">
+    <div class="when">2026</div>
+    <div>
+      <h3>Ask, Don't Guess: Targeted Clarification for Speech Recognition Errors</h3>
+      <p class="meta authors"><b>Sankalp Parashar</b>, Preethi Jyothi, Sunita Sarawagi · <span class="venue">Under review at NAACL 2027</span></p>
+      <p class="tags"><a href="https://arxiv.org/abs/2610.24809">arXiv</a></p>
+    </div>
+  </div>
+
+  <h2>Research</h2>
+  <div class="entry">
+    <div class="when">2026 – present</div>
+    <div>
+      <h3>Targeted clarification for speech recognition errors</h3>
+      <p class="meta">With Prof. Sunita Sarawagi and Prof. Preethi Jyothi</p>
+      <p>Voice agents usually act on whatever their recognizer hears. We train detectors that run alongside a streaming recognizer and flag the errors a re-utterance would likely fix, so the agent can ask the speaker to repeat just those parts. At high precision, this finds up to 52% more erroneous words than the strongest baseline and gives up to a 24% relative reduction in word error rate under a fixed clarification budget.</p>
+    </div>
+  </div>
+  <div class="entry">
+    <div class="when">2026 – present</div>
+    <div>
+      <h3>Speech recognition for accented Hindi medical conversations</h3>
+      <p class="meta">With Prof. Srikanth Raj Chetupalli · DISPLACE-M challenge</p>
+      <p>Conversations between community health workers and patients in rural India combine regional accents and dialects, medical vocabulary, short turns and frequent crosstalk. Conditioning IndicConformer on diarization lets it transcribe longer multi-speaker segments with cross-turn context, giving a 15% relative reduction in character error rate with oracle diarization.</p>
+    </div>
+  </div>
+  <div class="entry">
+    <div class="when">2023 – 2024</div>
+    <div>
+      <h3>Language identification for code-switched speech</h3>
+      <p class="meta">B.Tech. thesis with Prof. Preethi Jyothi</p>
+      <p>On code-switched speech spanning four Indic languages, multilingual models such as Whisper and MMS identified the top two languages in only about 16% of utterances. Training an ECAPA-TDNN to predict the distribution of languages across an utterance raised this to 81%.</p>
+    </div>
+  </div>
+
+  <p class="contact">Feel free to reach out at <a href="mailto:sankalp.parashar.c2024@iitbombay.org">sankalp.parashar.c2024@iitbombay.org</a>.</p>
 
 </main>
 </body>
