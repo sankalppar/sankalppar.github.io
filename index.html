@@ -9,9 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --paper: #FCFCFA; --ink: #1E272B; --muted: #5B676C; --accent: #1C6B64; --rule: #E2E6E4; --ph: #E3F0EE; }
-  @media (prefers-color-scheme: dark) {
-    :root { --paper: #12181A; --ink: #E6EAEA; --muted: #9AA6A9; --accent: #63BCB2; --rule: #263033; --ph: #1C2A2B; }
+  :root {
+    --paper: #F7F4EE; --card: #FFFFFF; --ink: #1E272B; --muted: #5F6A6E;
+    --accent: #1C6B64; --deep: #174E49; --tint: #E3EFEC; --sand: #EFE6D6; --rule: #D9E5E2;
+    color-scheme: light;
   }
   * { box-sizing: border-box; min-width: 0; }
   html, body { background: var(--paper); }
@@ -23,60 +24,76 @@
   a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   a:hover { text-decoration-thickness: 2px; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-left: max(4vw, 16px); padding-right: max(4vw, 16px); }
 
-  /* Top bar */
+  /* Coloured hero band */
+  .hero { background: linear-gradient(180deg, var(--tint) 0%, #EAF2EF 100%); border-bottom: 1px solid var(--rule); }
   .bar {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px;
-    max-width: 1040px; margin: 0 auto; padding: 18px max(4vw, 16px);
+    padding-top: 18px; padding-bottom: 18px;
     font-family: Inter, system-ui, sans-serif; font-size: 14px;
   }
-  .bar .brand { font-weight: 500; color: var(--ink); text-decoration: none; font-size: 15px; }
-  .bar nav { color: var(--muted); }
-  .bar nav a { color: var(--muted); text-decoration: none; margin-left: 18px; }
-  .bar nav a:first-child { margin-left: 0; }
-  .bar nav a:hover { color: var(--accent); }
+  .bar .brand { font-weight: 500; color: var(--deep); text-decoration: none; font-size: 15px; }
+  .bar nav a { color: var(--deep); text-decoration: none; margin-left: 6px; padding: 5px 12px; border-radius: 999px; }
+  .bar nav a:hover { background: rgba(28,107,100,0.12); }
 
-  main { max-width: 1040px; margin: 0 auto; padding: 16px max(4vw, 16px) 72px; }
-
-  /* Intro: photo left, text right */
-  .intro { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 44px; align-items: start; margin-top: 28px; }
+  .intro { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: center; padding: 28px 0 52px; }
   .photo, .ph {
-    width: 230px; height: 230px; border-radius: 6px; object-fit: cover; display: grid; place-items: center;
-    background: var(--ph); color: var(--accent); font-size: 2.4rem;
+    width: 250px; height: 310px; border-radius: 6px; object-fit: cover; object-position: 42% 30%;
+    display: grid; place-items: center; background: var(--sand); color: var(--accent); font-size: 2.4rem;
+    border: 6px solid #FFFFFF; box-shadow: 0 6px 18px rgba(23,78,73,0.15);
   }
-  h1 { font-size: 2.3rem; font-weight: 500; line-height: 1.2; margin: 0 0 0.3rem; }
-  .role { font-family: Inter, system-ui, sans-serif; font-size: 15px; color: var(--muted); margin: 0 0 1.1rem; }
+  h1 { font-size: 2.4rem; font-weight: 500; line-height: 1.2; margin: 0 0 0.3rem; color: var(--deep); }
+  .role {
+    display: inline-block; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: var(--deep);
+    background: var(--sand); padding: 3px 12px; border-radius: 999px; margin: 0 0 1.1rem;
+  }
   .intro p { margin: 0 0 0.9rem; }
+
+  main { padding-top: 8px; padding-bottom: 72px; }
 
   /* Sections */
   h2 {
     font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
-    margin: 3.2rem 0 1.2rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule);
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+    margin: 3rem 0 1.2rem; display: flex; align-items: center; gap: 14px;
   }
-  .entry { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 28px; margin-bottom: 1.8rem; }
-  .when { font-family: Inter, system-ui, sans-serif; font-size: 14px; color: var(--muted); padding-top: 4px; }
-  .entry h3 { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.15rem; line-height: 1.35; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .entry {
+    display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; margin-bottom: 1.1rem;
+    background: var(--card); border: 1px solid #ECE7DC; border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 20px 24px;
+  }
+  .when { font-family: Inter, system-ui, sans-serif; font-size: 13px; color: var(--accent); font-weight: 500; padding-top: 4px; }
+  .entry h3 { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.15rem; line-height: 1.35; color: var(--ink); }
   .meta { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.4rem; }
   .entry p { margin: 0 0 0.4rem; }
-  .tags a { font-family: Inter, system-ui, sans-serif; font-size: 13px; margin-right: 14px; }
-  .authors b { font-weight: 600; }
+  .entry p:last-child { margin-bottom: 0; }
+  .tags a {
+    font-family: Inter, system-ui, sans-serif; font-size: 13px; text-decoration: none; color: var(--deep);
+    background: var(--tint); padding: 3px 10px; border-radius: 999px; margin-right: 8px;
+  }
+  .tags a:hover { background: #D3E6E1; }
+  .authors b { font-weight: 600; color: var(--ink); }
   .venue { font-style: italic; color: var(--muted); }
 
-  .contact { margin-top: 3.2rem; color: var(--muted); }
+  .contact {
+    margin-top: 3rem; padding: 18px 24px; border-radius: 8px; background: var(--sand); color: #4E4636;
+  }
 
   @media (max-width: 720px) {
-    .intro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .photo, .ph { width: 180px; height: 180px; }
-    .entry { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .intro { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-bottom: 36px; }
+    .photo, .ph { width: 180px; height: 220px; }
+    .entry { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 16px 18px; }
     .when { padding-top: 0; }
-    .bar nav a { margin-left: 12px; }
+    .bar nav a { margin-left: 0; padding: 4px 9px; }
   }
 </style>
 </head>
 <body>
 
-<header class="bar">
+<div class="hero">
+<header class="bar wrap">
   <a class="brand" href="./">Sankalp Parashar</a>
   <nav>
     <a href="Sankalp_Parashar_CV.pdf">CV</a>
@@ -85,20 +102,24 @@
     <a href="https://www.linkedin.com/in/sankalp-p-6a5a74aa/">LinkedIn</a>
   </nav>
 </header>
-
-<main>
-
+<div class="wrap">
   <section class="intro">
     <img class="photo" src="photo.jpg" alt="Sankalp Parashar"
          onerror="this.outerHTML='<div class=&quot;ph&quot; aria-hidden=&quot;true&quot;>SP</div>'">
     <div>
       <h1>Sankalp Parashar</h1>
       <p class="role">Research Assistant, IIT Bombay</p>
-      <p>I am a research assistant at IIT Bombay, working with Prof. <a href="https://www.cse.iitb.ac.in/~sunita/">Sunita Sarawagi</a> and Prof. <a href="https://www.cse.iitb.ac.in/~pjyothi/">Preethi Jyothi</a> on making voice agents more reliable by detecting and clarifying speech recognition errors. I also work with Prof. Srikanth Raj Chetupalli on speech recognition for regionally accented Hindi conversations in rural primary healthcare.</p>
+      <p>I am a research assistant at IIT Bombay, working with Prof. <a href="https://www.cse.iitb.ac.in/~sunita/">Sunita Sarawagi</a> and Prof. <a href="https://www.cse.iitb.ac.in/~pjyothi/">Preethi Jyothi</a> on making voice agents more reliable by detecting and clarifying speech recognition errors. I also work with Prof. <a href="https://sites.google.com/iitb.ac.in/srikanthrajch/home">Srikanth Raj Chetupalli</a> on speech recognition for regionally accented Hindi conversations in rural primary healthcare.</p>
       <p>I am broadly interested in speech and language processing, especially in building voice agents that are reliable, interactive and inclusive of speakers that current systems serve poorly.</p>
       <p>Previously, I was a quantitative strategist at Quadeye, a high-frequency trading firm. I completed my B.Tech. (Honours) in Computer Science and Engineering at IIT Bombay in 2024, where I worked with Prof. Preethi Jyothi on code-switched speech.</p>
     </div>
   </section>
+</div>
+</div>
+
+<main class="wrap">
+
+  
 
   <h2>Publications</h2>
   <div class="entry">
@@ -123,7 +144,7 @@
     <div class="when">2026 – present</div>
     <div>
       <h3>Speech recognition for accented Hindi medical conversations</h3>
-      <p class="meta">With Prof. Srikanth Raj Chetupalli · DISPLACE-M challenge</p>
+      <p class="meta">With Prof. <a href="https://sites.google.com/iitb.ac.in/srikanthrajch/home">Srikanth Raj Chetupalli</a> · DISPLACE-M challenge</p>
       <p>Conversations between community health workers and patients in rural India combine regional accents and dialects, medical vocabulary, short turns and frequent crosstalk. Conditioning IndicConformer on diarization lets it transcribe longer multi-speaker segments with cross-turn context, giving a 15% relative reduction in character error rate with oracle diarization.</p>
     </div>
   </div>
